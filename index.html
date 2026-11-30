@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mattis Erngren</title>
+  <meta name="description" content="Mattis Erngren — coaching and consulting through Lightly, the bands Yersinia and Slutna Ögon, the podcast Det Mänskliga Tillståndet, M. Metaphysical Maps, the book Gudar ruttna här and the app Arcana: Real Magic.">
+  <meta property="og:title" content="Mattis Erngren">
+  <meta property="og:description" content="Coaching, music, podcast, video, writing and apps — everything in one place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mattis.lightly.io/">
+  <link rel="canonical" href="https://mattis.lightly.io/">
+  <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28 28 4' stroke='%23e2701f' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='24' r='5' fill='%231c1a17'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main class="stage" id="stage">
+  <canvas class="strings" aria-hidden="true"></canvas>
+
+  <!-- assets/me.webp is a cut-out portrait (transparent background).
+       It is shown in black and white automatically. -->
+  <figure class="portrait" id="portrait">
+    <img src="assets/me.webp" width="760" height="1135" alt="Portrait of Mattis Erngren" onerror="this.closest('.portrait').classList.add('is-empty'); this.remove()">
+    <svg class="portrait__fallback" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="33" r="17"/><path d="M12 100c0-26 15-40 38-40s38 14 38 40z"/></svg>
+  </figure>
+
+  <header class="mark">
+    <h1>Mattis Erngren</h1>
+    <!-- EDIT: your one-line description -->
+    <p>Coach, musician, maker</p>
+  </header>
+
+  <!--
+    Each <a class="node"> is one string out from the portrait, ending in an object.
+      data-side  top | left | right — "top" is the lead (closest, orange string)
+      data-kind  the object's shape: card | album | art | video | book | app
+      --tilt     how it lies on the desk
+    Drop the real image at the path in each <img>; until then a blank object shows.
+    Add, remove or reorder freely — the angles re-spread themselves.
+  -->
+  <nav class="nodes" aria-label="Work and projects">
+
+    <!-- TOP — coaching / consulting -->
+    <a class="node" data-side="top" data-kind="card" style="--tilt: -2deg" href="https://www.lightly.io" target="_blank" rel="noopener">
+      <span class="thing">
+        <span class="card" aria-hidden="true">
+          <span class="card__name">Lightly</span>
+          <span class="card__star">✶</span>
+          <span class="card__url">lightly.io</span>
+        </span>
+      </span>
+      <span class="label">
+        <span class="label__title">Lightly</span>
+        <span class="label__desc">Coaching &amp; consulting</span>
+      </span>
+    </a>
+
+    <!-- LEFT, top to bottom -->
+    <a class="node" data-side="left" data-kind="album" style="--tilt: 3deg" href="https://music.apple.com/se/artist/yersinia/331841613" target="_blank" rel="noopener">
+      <span class="thing">
+        <svg class="thing__blank" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <img src="assets/yersinia.jpg" alt="" onerror="this.remove()">
+      </span>
+      <span class="label">
+        <span class="label__title">Yersinia</span>
+        <span class="label__desc">Band</span>
+      </span>
+    </a>
+
+    <a class="node" data-side="left" data-kind="album" style="--tilt: -2deg" href="https://music.apple.com/se/artist/slutna-%C3%B6gon/1455850335" target="_blank" rel="noopener">
+      <span class="thing">
+        <svg class="thing__blank" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <img src="assets/slutna-ogon.jpg" alt="" onerror="this.remove()">
+      </span>
+      <span class="label">
+        <span class="label__title">Slutna Ögon</span>
+        <span class="label__desc">Band</span>
+      </span>
+    </a>
+
+    <a class="node" data-side="left" data-kind="art" style="--tilt: -3deg" href="https://open.spotify.com/show/2JN1luxaw6nYW7ZchqMYSu" target="_blank" rel="noopener">
+      <span class="thing">
+        <svg class="thing__blank" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 10.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 17.5v4M8.5 21.5h7"/></svg>
+        <img src="assets/podcast.jpg" alt="" onerror="this.remove()">
+      </span>
+      <span class="label">
+        <span class="label__title">Det Mänskliga Tillståndet</span>
+        <span class="label__desc">Podcast</span>
+      </span>
+    </a>
+
+    <!-- RIGHT, top to bottom -->
+    <a class="node" data-side="right" data-kind="book" style="--tilt: 3deg" href="https://www.adlibris.com/se/bok/gudar-ruttna-har-9781387337750" target="_blank" rel="noopener">
+      <span class="thing">
+        <svg class="thing__blank" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M7 8h10M7 12h6"/></svg>
+        <img src="assets/book.jpg" alt="" onerror="this.remove()">
+      </span>
+      <span class="label">
+        <span class="label__title">Gudar ruttna här</span>
+        <span class="label__desc">Book</span>
+      </span>
+    </a>
+
+    <a class="node" data-side="right" data-kind="video" style="--tilt: -2deg" href="https://www.youtube.com/@mattis-lightly" target="_blank" rel="noopener">
+      <span class="thing">
+        <svg class="thing__blank" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5v9l7.5-4.5z"/></svg>
+        <img src="assets/youtube.jpg" alt="" onerror="this.remove()">
+      </span>
+      <span class="label">
+        <span class="label__title">M. Metaphysical Maps</span>
+        <span class="label__desc">YouTube</span>
+      </span>
+    </a>
+
+    <a class="node" data-side="right" data-kind="app" style="--tilt: 2deg" href="https://arcana.lightly.io" target="_blank" rel="noopener">
+      <span class="thing">
+        <svg class="thing__blank" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><circle cx="16.75" cy="7.25" r="3.25"/></svg>
+        <img src="assets/arcana.png" alt="" onerror="this.remove()">
+      </span>
+      <span class="label">
+        <span class="label__title">Arcana: Real Magic</span>
+        <span class="label__desc">App</span>
+      </span>
+    </a>
+
+  </nav>
+
+  <!-- BOTTOM — contact -->
+  <footer class="foot">
+    <span class="foot__copy">© 2026</span>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="https://www.instagram.com/mattis.ern/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r=".5"/></svg>
+        Instagram
+      </a>
+      <a href="mailto:mattis.erngren@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 8 8 5.5L20 8"/></svg>
+        Email
+      </a>
+    </nav>
+  </footer>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
