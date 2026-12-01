@@ -67,27 +67,37 @@
       // strings may dip below the horizontal only as far as clears the name
       const nameHalf = h1.getBoundingClientRect().width / 2;
       const lim = clamp(Math.atan2(nameTop - C.y - 8, nameHalf + 56 * u), 8 * DEG, 40 * DEG);
-      const aR = -lim, aL = Math.PI + lim;
 
       const rx = Math.min(W / 2 - Math.max(92, W * 0.085), 560);
       const ry = Math.max(150, C.y - 128 * u - 12);
-      const place = (n, a, k) => {
-        const d = rx * ry / Math.hypot(ry * Math.cos(a), rx * Math.sin(a)) * k;
-        n.x = C.x + d * Math.cos(a);
-        n.y = C.y - d * Math.sin(a);
-        n.el.dataset.label = Math.sin(a) > 0.6 ? 'above' : 'below';
-      };
 
-      // spread the angles evenly over the open arc. With an odd number at the sides a perfectly
-      // even spread pushes the lead off the top, so meet halfway: lead near the top, steps near-equal.
-      const nl = lefts.length, nr = rights.length;
-      const even = aR + nr * (aL - aR) / Math.max(1, nl + nr);
-      const theta = tops.length ? lerp(even, Math.PI / 2, 0.5) : even;
-      const sl = nl ? (aL - theta) / nl : 0, sr = nr ? (theta - aR) / nr : 0;
-      tops.forEach((n, i) => place(n, theta + i * 0.3, 0.8));          // the lead sits closest
-      const KL = [1, 0.9, 1.03, 0.95], KR = [0.94, 1.04, 0.98, 1];     // loose, not a ring
-      lefts.forEach((n, i) => place(n, theta + sl * (i + 1), KL[i % KL.length]));
-      rights.forEach((n, i) => place(n, theta - sr * (i + 1), KR[i % KR.length]));
+      // the lead owns the top, straight above the head
+      tops.forEach((n, i) => {
+        n.x = C.x + (i - (tops.length - 1) / 2) * 190 * u;
+        n.y = C.y - ry * 0.8;
+        n.el.dataset.label = 'above';
+      });
+
+      // the creative work hangs in two loose brackets, one each side: every row sits well
+      // out to the side, the middle row furthest out, so the top stays Lightly's and the
+      // bottom the contact row's
+      const dx = rx * 0.96;
+      const yTop = C.y - ry * 0.6;
+      const yBot = Math.min(
+        C.y + dx * Math.tan(lim) * 0.9,                  // lowest string still clears the name
+        H - 62 - 60 * u - 58                              // its label clears the footer
+      );
+      const KL = [1, 0.96, 1.02, 0.97], KR = [0.97, 1.02, 0.96, 1];  // loose, not a grid
+      const bracket = (list, dir, K) => list.forEach((n, i) => {
+        const len = list.length;
+        const t = len === 1 ? 0.5 : i / (len - 1);
+        const bulge = 0.84 + 0.16 * Math.sin(Math.PI * t);
+        n.x = C.x + dir * dx * bulge * K[i % K.length];
+        n.y = lerp(yTop, Math.max(yTop, yBot), t);
+        n.el.dataset.label = 'below';
+      });
+      bracket(lefts, -1, KL);
+      bracket(rights, 1, KR);
       // labels may be as wide as the nearest screen edge allows
       const edge = Math.min(...nodes.map(n => Math.min(n.x, W - n.x)));
       labelMax = Math.round(clamp(2 * edge - 20, 110, 190));
